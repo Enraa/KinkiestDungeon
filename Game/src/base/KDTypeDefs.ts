@@ -812,7 +812,9 @@ interface floorParams {
 	 */
 	jailType?: string,
 	guardType?: string,
-	"shrines": {Type: string, Weight: number}[]
+	"shrines": {Type: string, Weight: number}[],
+    waterglowcolor?: number,
+    waterglowbrightness?: number
 }
 
 interface overrideDisplayItem {

@@ -622,6 +622,28 @@ const KDSprites: KDSprites = {
 		return "Floor";
 	},
     "E": (_x, _y, _Fog, _noReplace) => {
+        // Set a glowing water tile if the map param specifies it, using that map's water glow color. If waterglowcolor is specified, waterglowbrightness must also be specified.
+        if (KDMapData?.TilesSkin && KDMapData.TilesSkin[`${_x},${_y}`] && KinkyDungeonMapParams[KDMapData.TilesSkin[`${_x},${_y}`]?.skin] && KinkyDungeonMapParams[KDMapData.TilesSkin[`${_x},${_y}`]?.skin].waterglowcolor) {
+            KDCreateEffectTile(_x, _y, {
+                name: "MapWater",
+                // @ts-ignore
+                lightColor: KinkyDungeonMapParams[KDMapData.TilesSkin[`${_x},${_y}`]?.skin].waterglowcolor,
+                brightness: KinkyDungeonMapParams[KDMapData.TilesSkin[`${_x},${_y}`]?.skin].waterglowbrightness,
+                duration: 9999,
+                infinite: true,
+                tags: []
+            }, 0);
+        } else if (KDMapData.RoomType && KinkyDungeonMapParams[KDMapData.RoomType] && KinkyDungeonMapParams[KDMapData.RoomType].waterglowcolor) {
+            KDCreateEffectTile(_x, _y, {
+                name: "MapWater",
+                // @ts-ignore
+                lightColor: KinkyDungeonMapParams[KDMapData.RoomType].waterglowcolor,
+                brightness: KinkyDungeonMapParams[KDMapData.RoomType].waterglowbrightness,
+                duration: 9999,
+                infinite: true,
+                tags: []
+            }, 0);
+        }
         let tileAbove = KinkyDungeonMapGet(_x, _y - 1);
         let tileRight = KinkyDungeonMapGet(_x + 1, _y);
         let tileLeft = KinkyDungeonMapGet(_x - 1, _y);

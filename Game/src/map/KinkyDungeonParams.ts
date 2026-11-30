@@ -1010,7 +1010,9 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			{Type: "Metal", Weight: 3},
 			{Type: "Rope", Weight: 4},
 			{Type: "Leather", Weight: 6},
-			{Type: "Will", Weight: 13},]
+			{Type: "Will", Weight: 13},],
+        "waterglowcolor" : 0x413220, // #413220
+        "waterglowbrightness": 1
 	},
 	"lib":{//DungeonName12,-Magic Library-
 		curseTags: ["trap", "dressRestraints"],
@@ -1592,6 +1594,8 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			{Type: "Will", Weight: 13},],
 
 		"lockmult" : 1.6,
+        "waterglowcolor" : 0x89e7ff, // #89e7ff
+        "waterglowbrightness": 4
 	},
 
 

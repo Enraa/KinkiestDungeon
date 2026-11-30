@@ -3276,7 +3276,9 @@ function KinkyDungeonCreateTestTile(_POI: any, VisitedRooms: any[], width: numbe
 	KDGenerateBaseTraffic(KDMapData.GridWidth, KDMapData.GridHeight);
 
 	KD_PasteTile(KDTileToTest, KDMapData.StartPosition.x + 4, 3, data);
-
+    if (KDTileEditorTileSkin) {
+        KDTileEditorTileSkin = null;
+    }
 
 	KDMapData.EndPosition = {x: b1*2 + 5, y: VisitedRooms[0].y*2};
 }

@@ -4,6 +4,7 @@
 let KDMapTilesListEditor: Record<string, KDMapTile> = localStorage.getItem("KDMapTilesListEditor") ? JSON.parse(localStorage.getItem("KDMapTilesListEditor")) : Object.assign({}, KDMapTilesList);
 
 let KDTileToTest = null;
+let KDTileEditorTileSkin = null;
 
 // localStorage.setItem("KDMapTilesListEditor", JSON.stringify(KDMapTilesList))
 
@@ -634,6 +635,10 @@ function KDDrawEditorUI() {
 	}, true, 1860, 130, 110, 64, TextGet("KDTileEditor_NewClosedPlusEmpty"), KDBaseWhite, "");
 
 	DrawButtonKDEx("TileTest", () => {
+        let propTileset = ElementValue("MapTileTileset");
+        if (KinkyDungeonMapParams[propTileset]) {
+            KDTileEditorTileSkin = propTileset;
+        }
 		KDTE_CloseUI();
 		KDTileToTest = KDTE_ExportTile();
 		KinkyDungeonStartNewGame();

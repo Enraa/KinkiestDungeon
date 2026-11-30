@@ -637,6 +637,9 @@ function KD_PasteTile(tile: KDMapTile, x: number, y: number, data: any): string[
 	for (let xx = 0; xx < tileWidth; xx++)
 		for (let yy = 0; yy < tileHeight; yy++) {
 			let tileTile = tile.grid[xx + yy*(tileWidth+1)];
+            if (KDTileEditorTileSkin) {
+                KDMapData.TilesSkin[`${x + xx},${y + yy}`] = { skin: KDTileEditorTileSkin }
+            }
 			KinkyDungeonMapSetForce(x + xx, y + yy, tileTile);
 			if (tileTile == 'B' && !data.notraps && KinkyDungeonStatsChoice.has("Nowhere")) {
 				if (KDRandom() < 0.5)
