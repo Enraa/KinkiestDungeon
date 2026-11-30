@@ -213,7 +213,9 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 		"torchchance": 0.35,
 		"torchchanceboring": 1.0,
 
-		tagModifiers: {},
+		tagModifiers: {
+            "water": 0
+        },
 		enemyTags: ["bandit"],
 		enemyTags_single: ["", "", "explosiveBarrel"],
 
@@ -416,6 +418,7 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			"jungle": 0,
 			"cavern": 0,
 			"library": 0.25,
+            "water": 0,
 		},
 
 		"setpieces": [
@@ -600,6 +603,7 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			"jungle": 100,
 			"cavern": 60,
 			"temple": 5,
+            "water": 0
 		},
 
 		music: {
@@ -703,6 +707,7 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			"jungle": 100,
 			"cavern": 60,
 			"temple": 5,
+            "water": 0
 		},
 
 		music: {
@@ -826,6 +831,7 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			"cavern": 0,
 			"temple": 3,
 			"library": 0.7,
+            "water": 0
 		},
 		globalTags: {
 			"temple": true,
@@ -1998,6 +2004,7 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			"factory": 0.25,
 			"bellows": 0.0,
 			"library": 0.1,
+            "water": 0
 		},
 		globalTags: {
 			"factory": true,
@@ -2119,6 +2126,7 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			"factory": 2.0,
 			"bellows": 3.0,
 			"library": 0.1,
+            "water": 0
 		},
 		globalTags: {
 			"factory": true,
@@ -2488,6 +2496,7 @@ const KinkyDungeonMapParams: Record<mapKey, floorParams> = {
 			"cavern": 2,
 			"library": 0,
 			"temple": 0.25,
+            "water": 0
 		},
 
 
